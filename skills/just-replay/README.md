@@ -17,10 +17,13 @@ exports). It follows the open Agent Skills format: `SKILL.md` (a short front mat
 - `SKILL.md`: the workflow, the units, good practice and the safeguards.
 - `references/connect.md`: switching the server on and connecting a client.
 - `references/tools.md`: every MCP tool with its arguments, generated from the mod's code at each release.
-- `references/recipes.md`: worked scenes (orbit with a title, dialogue, trailer to music, transparent thumbnail).
+- `references/recipes.md`: worked scenes (orbit with a title, dialogue, trailer to music, transparent thumbnail)
+  and the video format for each place it is seen.
+- `references/setup.md`: help to set the mod up, settings profiles and common problems.
+- `references/settings.md`: every setting of the mod, generated from its code.
 
 First switch the MCP server on in the game and connect your assistant to it: see
-[references/connect.md](references/connect.md).
+[references/connect.md](references/connect.md). Or ask your assistant "help me set up Just Replay".
 
 ### Install
 
@@ -49,10 +52,12 @@ transparent, exports). Il suit le format ouvert Agent Skills : `SKILL.md` (un co
 - `references/connect.md` : allumer le serveur et y brancher un client.
 - `references/tools.md` : chaque outil MCP avec ses arguments, généré depuis le code du mod à chaque version.
 - `references/recipes.md` : des scènes toutes faites (orbite avec un titre, dialogue, bande-annonce en musique,
-  miniature transparente).
+  miniature transparente) et le format vidéo selon l'endroit où elle sera vue.
+- `references/setup.md` : l'aide pour régler le mod, des profils de réglages et les problèmes courants.
+- `references/settings.md` : chaque réglage du mod, généré depuis son code.
 
 Allume d'abord le serveur MCP dans le jeu et branche ton assistant dessus : voir
-[references/connect.md](references/connect.md).
+[references/connect.md](references/connect.md). Ou demande à ton assistant « aide-moi à régler Just Replay ».
 
 ### Installation
 

@@ -125,3 +125,48 @@ rules on bots first.
    "delta": 20}`.
 3. Shorten an effect and fade it out: `timeline_edit {"action": "set_range", "id": "<fx>", "start": 200,
    "end": 260, "fade_out": 10}`. Each call is one `undo` step.
+
+## 10. Pick the video format, then export it
+
+Choose from **where the video will be seen** first, then from the screen (`get_screen`). Say the choice in one
+line; the person can always ask for something else.
+
+- Their own screen (or a wallpaper): the ratio and real size of the screen that shows the game (`gameScreen`), at
+  most what the computer renders (`maxRenderSide`).
+- YouTube or a computer: 16:9. TikTok, Shorts, Reels: 9:16, 1080x1920. Instagram posts: 1:1 or 4:5. Discord: 16:9,
+  1080p or less, short enough for their file size limit (ask which limit applies to them: it changes).
+- No answer: the ratio of the screen that shows the game. An ultrawide or a vertical screen does not make an
+  ultrawide or vertical video for other people: most players and sites show 16:9 and add black bars around anything
+  else, so say that and propose 16:9 unless the video is for that screen.
+- Frames per second: 60 by default, 30 for a slow computer or a file size limit, 120 only when asked and the
+  screen's `refreshRate` is 120 or more.
+- Before 4K or a long export: free disk (`freeDiskMB`), memory and video memory in `get_screen`, then a 2 second
+  test export first.
+
+What the export really does: `start_export` renders the picture at `width` x `height` (16 to 7680 a side) or at a
+`resolution` (`WINDOW`, `HD_720`, `FULL_HD_1080`, `QHD_1440`, `UHD_2160`, all 16:9), whatever the window's shape: a
+vertical video from a wide window renders vertical, with the camera's view at that shape, never stretched. Only
+when the graphics card cannot render that size (a side above `maxRenderSide`) does it render at window size and
+FFmpeg scales the picture and crops what does not fit, still never stretched: check one frame. Give even sizes
+(H.264 crops an odd edge). The photo mode renders pictures at its formats.
+
+| Wanted | Call |
+|---|---|
+| Own screen, 16:9 or not (for example 2560x1080) | `start_export {"from": A, "to": B, "width": 2560, "height": 1080}` with the `gameScreen` size from `get_screen` |
+| Same size as the game window | `start_export {"from": A, "to": B, "resolution": "WINDOW"}` |
+| YouTube 1080p, 60 fps | `start_export {"from": A, "to": B, "resolution": "FULL_HD_1080", "fps": 60}` |
+| YouTube 4K | `start_export {"from": A, "to": B, "resolution": "UHD_2160"}` after the checks above |
+| TikTok, Shorts, Reels | `start_export {"from": A, "to": B, "width": 1080, "height": 1920, "fps": 30}` |
+| Instagram square | `start_export {"from": A, "to": B, "width": 1080, "height": 1080}` |
+| Instagram 4:5 | `start_export {"from": A, "to": B, "width": 1080, "height": 1350}` |
+| Discord | `start_export {"from": A, "to": B, "resolution": "HD_720", "fps": 30}` (or `FULL_HD_1080`), kept short |
+| Picture or wallpaper of their screen | `photo_setup {"format": "CUSTOM", "width": W, "height": H, "output": "PNG"}` then `photo_render` |
+| Vertical or 4:5 picture | `photo_setup {"format": "PORTRAIT"}` (1080x1920) or `"FOUR_FIVE"` (1080x1350), then `photo_render` |
+| Frames for a video editor | `start_export {"from": A, "to": B, "width": W, "height": H, "format": "png"}` |
+
+Check before the full render, at the final shape: `render_frame` gives at most 1280 a side and 1280x720 pixels in
+all, so ask for the same ratio (`1280x720` for 16:9, `405x720` for 9:16, `1280x540` for 21:9, `720x720` for 1:1,
+`576x720` for 4:5) at the first tick of each shot. Keep titles, subtitles and the subject inside the safe area: the
+middle 90 % of each side, and for 9:16 phone videos away from the top 15 % and bottom 20 % where the apps draw
+their buttons. After the export, `list_exports` gives the file and its size: say both. Never change the person's
+screen or system settings to make a format.

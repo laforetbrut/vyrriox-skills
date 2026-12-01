@@ -1,6 +1,6 @@
 ---
 name: just-replay
-description: Drive Just Replay, the Minecraft replay mod, through its built-in MCP server to make videos and pictures from a recorded replay - connect the assistant to the game (address, token, Claude Code, Claude Desktop, Codex, any MCP client), open a replay, plan shots and cameras (storyboard, camera presets, keyframes, cuts), place, pose and animate actors, add lights, particle text, scene effects, titles, music and subtitles, make photos on a transparent background, play the player's character to shoot a new scene, then export a video, a film or a picture and check the result. Use it whenever someone asks for a Minecraft cinematic, a replay edit, a mini film, a trailer, a thumbnail or a still made with Just Replay, mentions the justreplay MCP server or its tools (render_frame, edit_camera, create_shots, start_export...), or wants to connect an assistant to Just Replay.
+description: Drive Just Replay, the Minecraft replay mod, through its built-in MCP server to make videos and pictures from a recorded replay - open a replay, plan shots and cameras, place, pose and animate actors, add lights, text, effects, music and subtitles, make transparent photos, play the character to shoot a new scene, export in the right format for where it will be seen (YouTube, TikTok, Discord, the person's own screen) and check the result. Also helps set the mod up - connect the assistant (Claude Code, Claude Desktop, Codex, any MCP client), FFmpeg, which settings to use, and common problems (no MCP badge, black video, slow export, missing chunks). Use it whenever someone asks for a Minecraft cinematic, a replay edit, a trailer, a thumbnail or a still made with Just Replay, says "help me configure Just Replay" or asks about its settings, mentions the justreplay MCP server or its tools, or has a problem with Just Replay.
 ---
 
 # Just Replay through MCP
@@ -16,7 +16,17 @@ Files of this skill:
 - `references/tools.md`: every tool with its arguments, generated from the mod's code. It is long: search it for
   ``### `tool_name` `` instead of reading it whole. Trust it over this page when they differ.
 - `references/recipes.md`: worked scenes (orbit with a title, dialogue two-shot, trailer to music, transparent
-  thumbnail, scripted scene, filming a new scene with the player).
+  thumbnail, scripted scene, filming a new scene with the player) and the video format for each place it is seen.
+- `references/setup.md`: first use, the questions to ask, settings profiles, where to change them, common problems
+  and the safety rules. `references/settings.md`: every setting, generated from the mod's code.
+
+## First use and settings
+
+When the person wants help to set the mod up, asks which settings to use or has a problem, follow
+`references/setup.md`: see what is there (`get_state`, `get_screen`), connect, check FFmpeg, ask at most four
+questions, propose settings with a reason each, apply only after a yes, then a short test. Someone who only asks
+for a film skips the questions. Never ask for the token, and never switch on deleting files or driving the player
+without a clear yes.
 
 ## First: is the server there?
 
@@ -111,7 +121,8 @@ runs, the screen shown and the game version.
    camera), actors, scene effects, titles and sounds as one undoable step. One mistake refuses the whole call,
    nothing half done. `render_preview` renders the film small to review it, `export_film` the real one.
 8. **Export**: `start_export {"from": A, "to": B, "name": "...", "resolution": "FULL_HD_1080", "fps": 30}`
-   (without `from`/`to` it exports the cut track or the selected camera's keyframes). Poll `get_export` until
+   (without `from`/`to` it exports the cut track or the selected camera's keyframes). Pick the size and fps from
+   where the video will be seen, then the screen (`get_screen`): table in `references/recipes.md`, section 10. Poll `get_export` until
    `state` is `written` (or `failed`/`cancelled`); the answer gives the file. Films and sequences
    (`export_film`, `start_sequence_export`): `get_sequence`, same states. A first percent of 0 for a while is normal
    (chunks load before the first frame). An export renders every frame for real: count roughly the shot length times

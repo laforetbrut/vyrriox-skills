@@ -8,7 +8,7 @@ Agent Skills for my Minecraft mods. A skill is a folder of instructions that tea
 
 | Skill | What it does | Made for | Download |
 |---|---|---|---|
-| [just-replay](skills/just-replay) | Makes films and pictures from your replays: cameras, actors, lights, titles, music, photos and exports | Just Replay 1.4.0 | [just-replay.zip](https://github.com/laforetbrut/vyrriox-skills/raw/main/downloads/just-replay.zip) |
+| [just-replay](skills/just-replay) | Makes films and pictures from your replays: cameras, actors, lights, titles, music, photos and exports. Also helps set the mod up, and picks a video format that fits your screen | Just Replay 1.4.0 | [just-replay.zip](https://github.com/laforetbrut/vyrriox-skills/raw/main/downloads/just-replay.zip) |
 
 The skill follows the version of the mod: with another version, some tools may be missing or work differently.
 
@@ -52,7 +52,7 @@ d'un mod.
 
 | Skill | Ce qu'elle fait | Prévue pour | Téléchargement |
 |---|---|---|---|
-| [just-replay](skills/just-replay) | Fait des films et des images à partir de tes replays : caméras, acteurs, lumières, titres, musique, photos et exports | Just Replay 1.4.0 | [just-replay.zip](https://github.com/laforetbrut/vyrriox-skills/raw/main/downloads/just-replay.zip) |
+| [just-replay](skills/just-replay) | Fait des films et des images à partir de tes replays : caméras, acteurs, lumières, titres, musique, photos et exports. Aide aussi à configurer le mod, et choisit un format vidéo adapté à ton écran | Just Replay 1.4.0 | [just-replay.zip](https://github.com/laforetbrut/vyrriox-skills/raw/main/downloads/just-replay.zip) |
 
 La skill suit la version du mod : avec une autre version, certains outils peuvent manquer ou marcher autrement.
 
